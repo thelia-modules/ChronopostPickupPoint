@@ -128,13 +128,10 @@ class ChronopostPickupPointFreeShippingController extends BaseAdminController
             }
             $data = $request->request;
 
-            $chronopostAreaId = $data->get('area-id');
-            $chronopostDeliveryId = $data->get('delivery-mode');
-            $cartAmount = $data->get("cart-amount");
-
-            if ($cartAmount < 0 || $cartAmount === '') {
-                $cartAmount = null;
-            }
+            $chronopostAreaId = (int) $data->get('area-id');
+            $chronopostDeliveryId = (int) $data->get('delivery-mode');
+            $requestCartAmount = $data->get("cart-amount");
+            $cartAmount = is_numeric($requestCartAmount) && 0 <= (float) $requestCartAmount ? (string) $requestCartAmount : null;
 
             $areaQuery = AreaQuery::create()->findOneById($chronopostAreaId);
             if (null === $areaQuery) {
