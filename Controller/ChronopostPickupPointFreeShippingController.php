@@ -90,11 +90,9 @@ class ChronopostPickupPointFreeShippingController extends BaseAdminController
             );
         }
 
-        $price = $data->get("price") === "" ? null : $data->get("price");
+        $requestPrice = $data->get("price");
+        $price = is_numeric($requestPrice) && 0 <= (float) $requestPrice ? (float) $requestPrice : null;
 
-        if ($price < 0) {
-            $price = null;
-        }
         $deliveryMode->setFreeshippingFrom($price)
             ->save();
 
